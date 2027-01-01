@@ -263,16 +263,19 @@ function PublicPage({ card, wishes, loading, notice, onWish, busy }: {
       {card.qr_url && <div className="qr-panel"><h3><Gift size={17}/> ร่วมมอบของขวัญแสดงความยินดี</h3><img src={card.qr_url} alt="QR Code สำหรับรับเงิน"/><p>สแกน QR Code เพื่อโอนของขวัญ</p><small>กรุณาตรวจสอบชื่อบัญชีก่อนยืนยันการโอน</small></div>}
     </section>
     <section className="guestbook-section">
-      <div className="section-kicker">LEAVE YOUR WISH</div><h2><BookHeart/> ส่งคำอวยพรให้ {card.graduate_name}</h2>
+      <div className="section-kicker">SEND A GIFT & YOUR WISH</div><h2><Gift/> เลือกของขวัญและเขียนคำอวยพร</h2>
+      <p className="gift-intro">เลือกของขวัญที่อยากมอบให้ {card.graduate_name} ทุกชิ้นสามารถแนบคำอวยพร และเลือกสแกน QR เพื่อมอบเงินได้ตามสะดวก</p>
       <form className="wish-form" onSubmit={onWish}>
+        <fieldset className="gift-picker"><legend>เลือกของขวัญ</legend><div className="gift-options">{giftOptions.map((gift, index) => <label className="gift-option" key={gift.id}><input type="radio" name="gift_type" value={gift.id} defaultChecked={index === 0}/><span className="gift-emoji">{gift.emoji}</span><b>{gift.name}</b><small>{gift.detail}</small></label>)}</div></fieldset>
         <label>ชื่อผู้ส่ง<input name="sender_name" placeholder="ชื่อของคุณ" maxLength={80} required/></label>
         <label>ข้อความอวยพร<textarea name="message" rows={4} placeholder="เขียนคำอวยพรดี ๆ ที่อยากส่งให้บัณฑิต..." maxLength={1000} required/></label>
-        <label>จำนวนเงินที่ตั้งใจมอบ (บาท) · ไม่บังคับ<input name="intended_amount" type="number" min="0" step="1" placeholder="เช่น 500"/></label>
-        <button className="primary" disabled={busy}>{busy ? "กำลังส่ง..." : "ส่งคำอวยพร"} <BookHeart size={17}/></button>
+        <label>จำนวนเงินที่ต้องการมอบ (บาท) · ไม่บังคับ<input name="intended_amount" type="number" min="0" step="1" placeholder="เช่น 500"/></label>
+        {card.qr_url ? <div className="gift-payment-note"><b>💝 ต้องการมอบเงินด้วยไหม?</b><p>สแกน QR รับเงินของบัณฑิตด้านบนได้เลย จากนั้นกลับมากดส่งของขวัญและคำอวยพร</p><small>ระบบบันทึกของขวัญและคำอวยพรเท่านั้น ไม่ได้ตรวจสอบการโอนเงินจริง</small></div> : <div className="gift-payment-note"><b>💝 การมอบเงิน</b><p>เจ้าของการ์ดยังไม่ได้เพิ่ม QR รับเงิน สามารถส่งของขวัญพร้อมคำอวยพรได้ตามปกติ</p></div>}
+        <button className="primary" disabled={busy}>{busy ? "กำลังส่ง..." : "ส่งของขวัญและคำอวยพร"} <Gift size={17}/></button>
       </form>
       {notice && <div className="notice">{notice}</div>}
-      <div className="wishes-list"><h3>คำอวยพรจากทุกคน <span>{wishes.length}</span></h3>
-        {wishes.length ? wishes.map(w => <article className="wish-card" key={w.id}><div className="wish-avatar">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</div><div><b>{w.sender_name}</b><span className="gift-name-tag">{giftName(w.gift_type)}</span><p>{w.message}</p><small>{new Date(w.created_at).toLocaleDateString("th-TH")}</small></div></article>) : <p className="muted">ยังไม่มีคำอวยพร มาเป็นคนแรกกันนะ</p>}
+      <div className="wishes-list"><h3>โต๊ะของขวัญและคำอวยพร <span>{wishes.length}</span></h3>
+        {wishes.length ? wishes.map(w => <article className="wish-card" key={w.id}><div className="wish-avatar">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</div><div><b>{w.sender_name}</b><span className="gift-name-tag">{giftName(w.gift_type)}</span><p>{w.message}</p><small>{new Date(w.created_at).toLocaleDateString("th-TH")}</small></div></article>) : <p className="muted">ยังไม่มีของขวัญ มาเป็นคนแรกกันนะ</p>}
       </div>
     </section>
     <footer>Made with ♥ · MyGraduation Card</footer>
