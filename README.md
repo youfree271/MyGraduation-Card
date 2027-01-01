@@ -43,3 +43,4 @@
 - ควรเพิ่ม CAPTCHA/rate limiting และระบบรายงาน/ซ่อนข้อความก่อนเปิดให้สาธารณะใช้งานจริง
 - ผู้ดูแลควรทดสอบ RLS ด้วยบัญชีผู้ใช้ 2 บัญชีและผู้เยี่ยมชมที่ไม่ได้ล็อกอิน
 - อย่าใส่ Supabase Service Role Key ใน frontend หรือ commit ไฟล์ `.env` ขึ้น GitHub
+  Update deployment
