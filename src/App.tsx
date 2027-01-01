@@ -133,7 +133,7 @@ export default function App() {
     const { error } = await supabase.from("wishes").insert({
       card_id: publicCard.id, sender_name: name, message, intended_amount: amount, gift_type: String(form.get("gift_type") || "bouquet")
     });
-    setNotice(error ? error.message : "ส่งคำอวยพรเรียบร้อยแล้ว ขอบคุณครับ");
+    setNotice(error ? error.message : "ส่งของขวัญและคำอวยพรเรียบร้อยแล้ว ขอบคุณครับ");
     if (!error) { (e.target as HTMLFormElement).reset(); loadWishes(publicCard.id, true); }
     setLoading(false);
   }
