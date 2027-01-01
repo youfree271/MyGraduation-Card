@@ -19,6 +19,7 @@ export default function App() {
   const [session, setSession] = useState<any>(null);
   const [cards, setCards] = useState<Card[]>([]);
   const [active, setActive] = useState<Card | null>(null);
+  const [showEditor, setShowEditor] = useState(false);
   const [wishes, setWishes] = useState<Wish[]>([]);
   const [publicCard, setPublicCard] = useState<Card | null>(null);
   const [loading, setLoading] = useState(false);
@@ -98,7 +99,7 @@ export default function App() {
         ? await supabase.from("cards").update(payload).eq("id", active.id).select().single()
         : await supabase.from("cards").insert(payload).select().single();
       if (result.error) throw result.error;
-      setActive(null); await loadCards(); setNotice("บันทึกการ์ดเรียบร้อยแล้ว");
+      setActive(null); setShowEditor(false); await loadCards(); setNotice("บันทึกการ์ดเรียบร้อยแล้ว");
     } catch (err: any) { setNotice(err.message || "บันทึกไม่สำเร็จ"); }
     setLoading(false);
   }
@@ -150,7 +151,7 @@ export default function App() {
   return <main className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-icon"><GraduationCap /></span><span>MyGraduation <b>Card</b></span></a>
-      {session && <div className="topbar-actions"><button className="ghost small" onClick={() => document.querySelector(".dashboard .section-heading")?.scrollIntoView({ behavior: "smooth" })}><GraduationCap size={16}/> การ์ดของฉัน</button><button className="ghost small" onClick={() => supabase?.auth.signOut()}><LogOut size={16}/> ออกจากระบบ</button></div>}
+      {session && <div className="topbar-actions"><button className="ghost small" onClick={() => { setShowEditor(false); setActive(null); document.getElementById("dashboard-list")?.scrollIntoView({ behavior: "smooth" }); }}><GraduationCap size={16}/> การ์ดของฉัน</button><button className="ghost small" onClick={() => supabase?.auth.signOut()}><LogOut size={16}/> ออกจากระบบ</button></div>}
     </header>
     <section className="hero">
       <div className="hero-copy">
@@ -176,15 +177,15 @@ export default function App() {
       </form>
       <button className="text-button" onClick={() => setAuthMode(authMode === "signup" ? "login" : "signup")}>{authMode === "signup" ? "มีบัญชีแล้ว? เข้าสู่ระบบ" : "ยังไม่มีบัญชี? สมัครสมาชิก"}</button>
     </section> : <section className="dashboard">
-      <div className="section-heading"><div><div className="section-kicker">YOUR COLLECTION</div><h2>การ์ดของฉัน</h2><p>สร้างการ์ดได้หลายใบ และจัดการแต่ละงานได้ในที่เดียว</p></div>
-        <button className="primary" onClick={() => { setActive(null); setNotice(""); document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" }); }}><Plus size={18}/> สร้างการ์ดใหม่</button>
+      <div id="dashboard-list" className="section-heading"><div><div className="section-kicker">YOUR COLLECTION</div><h2>การ์ดของฉัน</h2><p>สร้างการ์ดได้หลายใบ และจัดการแต่ละงานได้ในที่เดียว</p></div>
+        <button className="primary" onClick={() => { setActive(null); setShowEditor(true); setNotice(""); setTimeout(() => document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" }), 0); }}><Plus size={18}/> สร้างการ์ดใหม่</button>
       </div>
       {notice && <div className="notice">{notice}<button onClick={() => setNotice("")}>×</button></div>}
       {loading && <p>กำลังโหลด...</p>}
       <div className="card-grid">{cards.map(card => <article className={`mini-card theme-${card.theme}`} key={card.id}>
         <div className="mini-card-cover">{card.photo_url ? <img src={card.photo_url} alt=""/> : <span>🎓</span>}<span className="status">{card.is_published ? "เผยแพร่แล้ว" : "ฉบับร่าง"}</span></div>
         <div className="mini-card-body"><h3>{card.graduate_name}</h3><p>{card.university || "ยังไม่ได้ระบุมหาวิทยาลัย"}</p>
-          <div className="mini-actions"><button className="ghost" onClick={() => { setActive(card); loadWishes(card.id); document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" }); }}>แก้ไข</button>
+          <div className="mini-actions"><button className="ghost" onClick={() => { setActive(card); setShowEditor(true); loadWishes(card.id); setTimeout(() => document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" }), 0); }}>แก้ไข</button>
           <button className="ghost" onClick={() => publish(card)}>{card.is_published ? "ซ่อน" : "เผยแพร่"}</button>
           <button className="icon-button" title="คัดลอกลิงก์" onClick={() => copyLink(card)}><Copy size={16}/></button>
           <button className="icon-button danger" title="ลบ" onClick={() => deleteCard(card)}><Trash2 size={16}/></button></div>
@@ -192,7 +193,7 @@ export default function App() {
         </div>
       </article>)}</div>
       {cards.length === 0 && !loading && <div className="empty-state"><Gift size={32}/><h3>ยังไม่มีการ์ด</h3><p>เริ่มสร้างการ์ดใบแรกของคุณได้เลย</p></div>}
-      <div id="editor" className="editor-panel">
+      {showEditor && <div id="editor" className="editor-panel">
         <div className="section-kicker">{active ? "EDIT CARD" : "CREATE NEW CARD"}</div><h2>{active ? "แก้ไขการ์ด" : "สร้างการ์ดใหม่"}</h2>
         <form onSubmit={saveCard} className="editor-grid">
           <label>ชื่อบัณฑิต *<input name="graduate_name" defaultValue={active?.graduate_name || ""} placeholder="ชื่อ-นามสกุล" required/></label>
@@ -206,7 +207,7 @@ export default function App() {
           <label className="publish-check"><input type="checkbox" name="is_published" defaultChecked={active?.is_published || false}/> เผยแพร่การ์ดให้คนทั่วไปเข้าชมได้</label>
           <div className="full form-actions"><button className="primary" disabled={loading}>{loading ? "กำลังบันทึก..." : "บันทึกการ์ด"} <Check size={17}/></button>{active && <button type="button" className="ghost" onClick={() => setActive(null)}>ยกเลิกแก้ไข</button>}</div>
         </form>
-      </div>
+      </div>}
       {active && <div className="editor-panel">
         <div className="section-heading"><div><div className="section-kicker">GUESTBOOK</div><h2>สมุดอวยพรของ {active.graduate_name}</h2></div><span className="count-pill">{wishes.length} ข้อความ</span></div>
         {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div><b>{w.sender_name}</b><p>{w.message}</p><small>{new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ? ` · ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท` : ""}</small></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
