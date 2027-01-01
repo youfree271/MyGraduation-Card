@@ -14,6 +14,16 @@ const themes: { id: Theme; name: string; sample: string }[] = [
 
 function slugify() { return `${Math.random().toString(36).slice(2, 7)}${Date.now().toString(36).slice(-4)}`; }
 function formatDate(value: string) { return new Date(value).toLocaleDateString("th-TH", { dateStyle: "long" }); }
+const giftOptions = [
+  { id: "bouquet", name: "ช่อดอกไม้", emoji: "💐", detail: "ส่งดอกไม้แทนคำยินดี" },
+  { id: "garland", name: "พวงมาลัย", emoji: "🌼", detail: "มอบความรักและความเคารพ" },
+  { id: "teddy", name: "ตุ๊กตา", emoji: "🧸", detail: "ของขวัญน่ารักแทนใจ" },
+  { id: "gift-box", name: "กล่องของขวัญ", emoji: "🎁", detail: "เซอร์ไพรส์ชิ้นพิเศษ" },
+  { id: "other", name: "ของขวัญอื่น ๆ", emoji: "✨", detail: "ส่งความยินดีในแบบของคุณ" }
+];
+function giftName(value: string | null | undefined) {
+  return giftOptions.find(item => item.id === value)?.name || "ของขวัญและคำอวยพร";
+}
 
 export default function App() {
   const [session, setSession] = useState<any>(null);
@@ -121,7 +131,7 @@ export default function App() {
     if (amount !== null && (!Number.isFinite(amount) || amount < 0)) { setNotice("กรุณาระบุจำนวนเงินให้ถูกต้อง"); return; }
     setLoading(true);
     const { error } = await supabase.from("wishes").insert({
-      card_id: publicCard.id, sender_name: name, message, intended_amount: amount
+      card_id: publicCard.id, sender_name: name, message, intended_amount: amount, gift_type: String(form.get("gift_type") || "bouquet")
     });
     setNotice(error ? error.message : "ส่งคำอวยพรเรียบร้อยแล้ว ขอบคุณครับ");
     if (!error) { (e.target as HTMLFormElement).reset(); loadWishes(publicCard.id, true); }
@@ -228,7 +238,7 @@ export default function App() {
       </div>}
       {active && <div className="editor-panel">
         <div className="section-heading"><div><div className="section-kicker">GUESTBOOK</div><h2>สมุดอวยพรของ {active.graduate_name}</h2></div><span className="count-pill">{wishes.length} ข้อความ</span></div>
-        {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div><b>{w.sender_name}</b><p>{w.message}</p><small>{new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ? ` · ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท` : ""}</small></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
+        {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div><b>{w.sender_name}</b><p>{w.message}</p><small>{giftName(w.gift_type)} · {new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ? ` · ระบุเงินที่ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท` : ""}</small></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
       </div>}
     </section>}
     {notice && !session && <div className="notice global-notice">{notice}</div>}
@@ -262,7 +272,7 @@ function PublicPage({ card, wishes, loading, notice, onWish, busy }: {
       </form>
       {notice && <div className="notice">{notice}</div>}
       <div className="wishes-list"><h3>คำอวยพรจากทุกคน <span>{wishes.length}</span></h3>
-        {wishes.length ? wishes.map(w => <article className="wish-card" key={w.id}><div className="wish-avatar">{w.sender_name.slice(0,1)}</div><div><b>{w.sender_name}</b><p>{w.message}</p><small>{new Date(w.created_at).toLocaleDateString("th-TH")}</small></div></article>) : <p className="muted">ยังไม่มีคำอวยพร มาเป็นคนแรกกันนะ</p>}
+        {wishes.length ? wishes.map(w => <article className="wish-card" key={w.id}><div className="wish-avatar">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</div><div><b>{w.sender_name}</b><span className="gift-name-tag">{giftName(w.gift_type)}</span><p>{w.message}</p><small>{new Date(w.created_at).toLocaleDateString("th-TH")}</small></div></article>) : <p className="muted">ยังไม่มีคำอวยพร มาเป็นคนแรกกันนะ</p>}
       </div>
     </section>
     <footer>Made with ♥ · MyGraduation Card</footer>
