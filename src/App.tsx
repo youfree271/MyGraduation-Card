@@ -143,7 +143,24 @@ export default function App() {
 
   async function copyLink(card: Card) {
     const url = `${window.location.origin}${window.location.pathname}?card=${card.slug}`;
-    await navigator.clipboard.writeText(url); setNotice("คัดลอกลิงก์การ์ดแล้ว");
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = url;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(field);
+        if (!copied) throw new Error("ไม่สามารถคัดลอกลิงก์ได้");
+      }
+      setNotice("คัดลอกลิงก์การ์ดแล้ว");
+    } catch {
+      setNotice("คัดลอกไม่ได้ กรุณาเปิดการ์ดแล้วคัดลอก URL จากแถบที่อยู่");
+    }
   }
 
   if (slug) return <PublicPage card={publicCard} wishes={wishes} loading={!publicCard && !notice} notice={notice} onWish={submitWish} busy={loading} />;
@@ -187,9 +204,9 @@ export default function App() {
         <div className="mini-card-body"><h3>{card.graduate_name}</h3><p>{card.university || "ยังไม่ได้ระบุมหาวิทยาลัย"}</p>
           <div className="mini-actions"><button className="ghost" onClick={() => { setActive(card); setShowEditor(true); loadWishes(card.id); setTimeout(() => document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" }), 0); }}>แก้ไข</button>
           <button className="ghost" onClick={() => publish(card)}>{card.is_published ? "ซ่อน" : "เผยแพร่"}</button>
-          <button className="icon-button" title="คัดลอกลิงก์" onClick={() => copyLink(card)}><Copy size={16}/></button>
+          <button className="ghost" onClick={() => copyLink(card)}><Copy size={16}/> คัดลอกลิงก์</button>
           <button className="icon-button danger" title="ลบ" onClick={() => deleteCard(card)}><Trash2 size={16}/></button></div>
-          {card.is_published && <a className="public-link" href={`?card=${card.slug}`} target="_blank" rel="noreferrer">เปิดการ์ด <ExternalLink size={14}/></a>}
+          {card.is_published && <a className="public-link" href={`?card=${card.slug}`}>เปิดการ์ด <ExternalLink size={14}/></a>}
         </div>
       </article>)}</div>
       {cards.length === 0 && !loading && <div className="empty-state"><Gift size={32}/><h3>ยังไม่มีการ์ด</h3><p>เริ่มสร้างการ์ดใบแรกของคุณได้เลย</p></div>}
