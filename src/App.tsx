@@ -238,7 +238,7 @@ export default function App() {
       </div>}
       {active && <div className="editor-panel">
         <div className="section-heading"><div><div className="section-kicker">GUESTBOOK</div><h2>สมุดอวยพรของ {active.graduate_name}</h2></div><span className="count-pill">{wishes.length} ข้อความ</span></div>
-        {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div><b>{w.sender_name}</b><p>{w.message}</p><small>{giftName(w.gift_type)} · {new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ? ` · ระบุเงินที่ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท` : ""}</small></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
+        {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div className="owner-gift-content"><span className="owner-gift-art">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</span><div><b>{w.sender_name}</b><p>{w.message}</p><small>{giftName(w.gift_type)} · {new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ? ` · ระบุเงินที่ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท` : ""}</small></div></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
       </div>}
     </section>}
     {notice && !session && <div className="notice global-notice">{notice}</div>}
@@ -275,7 +275,7 @@ function PublicPage({ card, wishes, loading, notice, onWish, busy }: {
       </form>
       {notice && <div className="notice">{notice}</div>}
       <div className="wishes-list"><h3>โต๊ะของขวัญและคำอวยพร <span>{wishes.length}</span></h3>
-        {wishes.length ? wishes.map(w => <article className="wish-card" key={w.id}><div className="wish-avatar">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</div><div><b>{w.sender_name}</b><span className="gift-name-tag">{giftName(w.gift_type)}</span><p>{w.message}</p><small>{new Date(w.created_at).toLocaleDateString("th-TH")}</small></div></article>) : <p className="muted">ยังไม่มีของขวัญ มาเป็นคนแรกกันนะ</p>}
+        {wishes.length ? wishes.map(w => <article className="wish-card" key={w.id}><div className="wish-gift-visual"><span>{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</span><small>{giftName(w.gift_type)}</small></div><div className="wish-card-message"><b>{w.sender_name}</b><p>{w.message}</p><small>{new Date(w.created_at).toLocaleDateString("th-TH")}</small></div></article>) : <p className="muted">ยังไม่มีของขวัญ มาเป็นคนแรกกันนะ</p>}
       </div>
     </section>
     <footer>Made with ♥ · MyGraduation Card</footer>
