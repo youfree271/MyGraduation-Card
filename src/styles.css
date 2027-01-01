@@ -3,3 +3,9 @@
 @media(max-width:800px){.app-shell{padding:0 17px}.hero{grid-template-columns:1fr;padding:38px 0;gap:22px}.hero-art{height:210px}.card-grid{grid-template-columns:repeat(2,1fr)}.section-heading{align-items:flex-start;flex-direction:column}.section-heading .primary{width:100%}}@media(max-width:560px){.card-grid{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr}.editor-grid .full{grid-column:auto}.setup-panel,.auth-card,.editor-panel{padding:21px}.graduation-card{padding:36px 18px;margin-top:22px}.public-page{padding:0 13px 20px}.public-nav{height:65px}.guestbook-section>h2{font-size:21px}.hero h1{font-size:42px}}
 
 .copy-link-button{display:flex;width:100%;min-height:46px;margin-top:12px;align-items:center;justify-content:center;gap:9px;border:1px solid #b99451;border-radius:10px;background:#f5ead2;color:#493516;font-weight:600;font-size:15px;padding:11px 14px;cursor:pointer}.copy-link-button:active{transform:scale(.99)}
+
+/* Ensure dashboard card details and actions remain visible on desktop browsers */
+.mini-card-body{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:1;background:#fff;color:#302a35;min-height:150px}
+.mini-card-body h3,.mini-card-body p,.mini-card-body .mini-actions,.mini-card-body .public-link,.mini-card-body .copy-link-button{visibility:visible!important;opacity:1!important}
+.mini-card-body .mini-actions{display:flex!important}
+.mini-card-body .copy-link-button{display:flex!important}
