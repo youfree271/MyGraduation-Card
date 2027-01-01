@@ -7,5 +7,5 @@ export type Card = {
 };
 export type Wish = {
   id: string; card_id: string; sender_name: string; message: string;
-  intended_amount: number | null; created_at: string;
+  intended_amount: number | null; gift_type: string | null; created_at: string;
 };
