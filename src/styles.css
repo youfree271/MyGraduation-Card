@@ -26,3 +26,7 @@
 .gift-payment-note small{font-size:11px}
 .gift-name-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:20px;background:#f3ead9;color:#86622f;font-size:11px}
 @media(max-width:560px){.gift-options{grid-template-columns:repeat(2,minmax(0,1fr))}.gift-option:last-child{grid-column:1/-1}.gift-emoji{font-size:30px}}
+
+
+/* Illustrated gifts on the gift table */
+.owner-gift-content{display:flex;align-items:center;gap:13px;min-width:0}.owner-gift-art{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff8e9,#f0dfbd);font-size:34px;box-shadow:inset 0 0 0 1px #e8d6b5}.wish-card{align-items:center;background:#fffdf9;border:1px solid #eee4d4;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 5px 16px #33251208}.wish-gift-visual{width:94px;min-height:100px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:13px;background:linear-gradient(145deg,#fff7e7,#f0dfbd);box-shadow:inset 0 0 0 1px #e7d5b2}.wish-gift-visual span{font-size:43px;line-height:1.2;filter:drop-shadow(0 4px 3px #6d4c251c)}.wish-gift-visual small{font-size:10px;color:#775b32;text-align:center;padding:0 4px}.wish-card-message{min-width:0}.wish-card-message p{overflow-wrap:anywhere}.wish-card-message>small{font-size:11px}@media(max-width:420px){.wish-gift-visual{width:76px;min-height:88px}.wish-gift-visual span{font-size:35px}.wish-card{gap:10px;padding:11px}}
