@@ -150,7 +150,7 @@ export default function App() {
   return <main className="app-shell">
     <header className="topbar">
       <a className="brand" href="#"><span className="brand-icon"><GraduationCap /></span><span>MyGraduation <b>Card</b></span></a>
-      {session && <button className="ghost small" onClick={() => supabase?.auth.signOut()}><LogOut size={16}/> ออกจากระบบ</button>}
+      {session && <div className="topbar-actions"><button className="ghost small" onClick={() => document.querySelector(".dashboard .section-heading")?.scrollIntoView({ behavior: "smooth" })}><GraduationCap size={16}/> การ์ดของฉัน</button><button className="ghost small" onClick={() => supabase?.auth.signOut()}><LogOut size={16}/> ออกจากระบบ</button></div>}
     </header>
     <section className="hero">
       <div className="hero-copy">
