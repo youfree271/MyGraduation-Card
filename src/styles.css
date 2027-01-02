@@ -30,3 +30,19 @@
 
 /* Illustrated gifts on the gift table */
 .owner-gift-content{display:flex;align-items:center;gap:13px;min-width:0}.owner-gift-art{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#fff8e9,#f0dfbd);font-size:34px;box-shadow:inset 0 0 0 1px #e8d6b5}.wish-card{align-items:center;background:#fffdf9;border:1px solid #eee4d4;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 5px 16px #33251208}.wish-gift-visual{width:94px;min-height:100px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:13px;background:linear-gradient(145deg,#fff7e7,#f0dfbd);box-shadow:inset 0 0 0 1px #e7d5b2}.wish-gift-visual span{font-size:43px;line-height:1.2;filter:drop-shadow(0 4px 3px #6d4c251c)}.wish-gift-visual small{font-size:10px;color:#775b32;text-align:center;padding:0 4px}.wish-card-message{min-width:0}.wish-card-message p{overflow-wrap:anywhere}.wish-card-message>small{font-size:11px}@media(max-width:420px){.wish-gift-visual{width:76px;min-height:88px}.wish-gift-visual span{font-size:35px}.wish-card{gap:10px;padding:11px}}
+
+/* Public card hierarchy: make the graduate the hero and keep the payment QR secondary */
+.graduation-card{padding:30px 24px}
+.graduate-photo{width:min(100%,440px);height:auto;aspect-ratio:4/5;border:3px solid #d7b76e;border-radius:18px;margin:0 auto 22px;font-size:80px}
+.graduate-photo img{width:100%;height:100%;object-fit:cover}
+.qr-panel{max-width:230px;margin:18px auto 0;padding:12px;border-radius:13px}
+.qr-panel h3{font-size:12px;margin-bottom:8px}
+.qr-panel img{width:135px;height:135px}
+.qr-panel p{font-size:12px;margin:5px}
+.qr-panel small{font-size:9px}
+@media(max-width:560px){
+  .graduation-card{padding:24px 14px}
+  .graduate-photo{width:min(100%,360px);border-radius:15px;margin-bottom:17px}
+  .qr-panel{max-width:205px;padding:10px;margin-top:14px}
+  .qr-panel img{width:120px;height:120px}
+}
