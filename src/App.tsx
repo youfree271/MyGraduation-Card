@@ -12,7 +12,7 @@ const themes: { id: Theme; name: string; sample: string }[] = [
   { id: "classic", name: "คลาสสิกบัณฑิต", sample: "Classic" }
 ];
 
-function slugify() { return `${Math.random().toString(36).slice(2, 7)}${Date.now().toString(36).slice(-4)}`; }
+function slugify() { return ${Math.random().toString(36).slice(2, 7)}${Date.now().toString(36).slice(-4)}; }
 function formatDate(value: string) { return new Date(value).toLocaleDateString("th-TH", { dateStyle: "long" }); }
 const giftOptions = [
   { id: "bouquet", name: "ช่อดอกไม้", emoji: "💐", detail: "ส่งดอกไม้แทนคำยินดี" },
@@ -87,42 +87,18 @@ export default function App() {
     setLoading(false);
   }
 
- async function loginWithLine() {
+  async function loginWithLine() {
     if (!supabase) return;
     setLoading(true);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "custom:line",
       options: { redirectTo: window.location.origin }
     });
-    
-async function loginWithLine() {
-  if (!supabase) return;
-
-  setLoading(true);
-  setNotice("");
-
-  try {
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: "custom:line",
-      options: {
-        redirectTo: window.location.origin,
-        skipBrowserRedirect: true
-      }
-    });
-
-    if (error) throw error;
-
-    if (data?.url) {
-      window.location.assign(data.url);
-    } else {
-      throw new Error("Supabase ไม่ได้ส่ง URL สำหรับเข้าสู่ระบบ LINE กลับมา");
+    if (error) {
+      setNotice(เข้าสู่ระบบด้วย LINE ไม่สำเร็จ: ${error.message});
+      setLoading(false);
     }
-  } catch (err: any) {
-    setNotice(`เข้าสู่ระบบด้วย LINE ไม่สำเร็จ: ${err.message}`);
-    setLoading(false);
   }
-}
-
 
   async function saveCard(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!supabase || !session?.user) return;
@@ -152,7 +128,7 @@ async function loginWithLine() {
   }
 
   async function deleteCard(card: Card) {
-    if (!supabase || !confirm(`ลบการ์ดของ ${card.graduate_name} ใช่หรือไม่?`)) return;
+    if (!supabase || !confirm(ลบการ์ดของ ${card.graduate_name} ใช่หรือไม่?)) return;
     const { error } = await supabase.from("cards").delete().eq("id", card.id);
     setNotice(error?.message || "ลบการ์ดแล้ว"); loadCards();
   }
@@ -189,7 +165,7 @@ async function loginWithLine() {
   }
 
   async function copyLink(card: Card) {
-    const url = `${window.location.origin}${window.location.pathname}?card=${card.slug}`;
+    const url = ${window.location.origin}${window.location.pathname}?card=${card.slug};
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
@@ -251,14 +227,14 @@ async function loginWithLine() {
       </div>
       {notice && <div className="notice">{notice}<button onClick={() => setNotice("")}>×</button></div>}
       {loading && <p>กำลังโหลด...</p>}
-      <div className="card-grid">{cards.map(card => <article className={`mini-card theme-${card.theme}`} key={card.id}>
+      <div className="card-grid">{cards.map(card => <article className={mini-card theme-${card.theme}} key={card.id}>
         <div className="mini-card-cover">{card.photo_url ? <img src={card.photo_url} alt=""/> : <span>🎓</span>}<span className="status">{card.is_published ? "เผยแพร่แล้ว" : "ฉบับร่าง"}</span></div>
         <div className="mini-card-body"><h3>{card.graduate_name}</h3><p>{card.university || "ยังไม่ได้ระบุมหาวิทยาลัย"}</p>
           <div className="mini-actions"><button className="ghost" onClick={() => { setActive(card); setShowEditor(true); loadWishes(card.id); setTimeout(() => document.getElementById("editor")?.scrollIntoView({ behavior: "smooth" }), 0); }}>แก้ไข</button>
           <button className="ghost" onClick={() => publish(card)}>{card.is_published ? "ซ่อน" : "เผยแพร่"}</button>
           
           <button className="icon-button danger" title="ลบ" onClick={() => deleteCard(card)}><Trash2 size={16}/></button></div>
-          {card.is_published && <a className="public-link" href={`?card=${card.slug}`}>เปิดการ์ด <ExternalLink size={14}/></a>}
+          {card.is_published && <a className="public-link" href={?card=${card.slug}}>เปิดการ์ด <ExternalLink size={14}/></a>}
           <button type="button" className="copy-link-button" onClick={() => copyLink(card)}><Copy size={18}/> คัดลอกลิงก์การ์ดนี้</button>
         </div>
       </article>)}</div>
@@ -280,7 +256,7 @@ async function loginWithLine() {
       </div>}
       {active && <div className="editor-panel">
         <div className="section-heading"><div><div className="section-kicker">GUESTBOOK</div><h2>สมุดอวยพรของ {active.graduate_name}</h2></div><span className="count-pill">{wishes.length} ข้อความ</span></div>
-        {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div className="owner-gift-content"><span className="owner-gift-art">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</span><div><b>{w.sender_name}</b><p>{w.message}</p><small>{giftName(w.gift_type)} · {new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ? ` · ระบุเงินที่ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท` : ""}</small></div></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
+        {wishes.length ? wishes.map(w => <div className="wish-row" key={w.id}><div className="owner-gift-content"><span className="owner-gift-art">{giftOptions.find(g => g.id === w.gift_type)?.emoji || "🎁"}</span><div><b>{w.sender_name}</b><p>{w.message}</p><small>{giftName(w.gift_type)} · {new Date(w.created_at).toLocaleString("th-TH")}{w.intended_amount !== null ?  · ระบุเงินที่ตั้งใจมอบ ${w.intended_amount.toLocaleString("th-TH")} บาท : ""}</small></div></div><button className="icon-button danger" onClick={() => deleteWish(w)}><Trash2 size={16}/></button></div>) : <p className="muted">ยังไม่มีคำอวยพร</p>}
       </div>}
     </section>}
     {notice && !session && <div className="notice global-notice">{notice}</div>}
@@ -294,7 +270,7 @@ function PublicPage({ card, wishes, loading, notice, onWish, busy }: {
 }) {
   if (loading) return <main className="public-loading">กำลังเปิดการ์ด...</main>;
   if (!card) return <main className="public-loading"><h2>ไม่พบการ์ดนี้</h2><p>ลิงก์อาจไม่ถูกต้อง หรือเจ้าของการ์ดยังไม่ได้เผยแพร่</p><a href="/">กลับหน้าแรก</a></main>;
-  return <main className={`public-page theme-${card.theme}`}>
+  return <main className={public-page theme-${card.theme}}>
     <nav className="public-nav"><a className="brand" href="/"><span className="brand-icon"><GraduationCap/></span>MyGraduation <b>Card</b></a><button className="ghost small" onClick={() => navigator.clipboard.writeText(window.location.href)}><Share2 size={16}/> แชร์การ์ด</button></nav>
     <section className="graduation-card">
       <div className="graduate-photo">{card.photo_url ? <img src={card.photo_url} alt="ภาพบัณฑิต"/> : <span>🎓</span>}</div>
