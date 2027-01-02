@@ -88,12 +88,6 @@ export default function App() {
   }
 
   
-async function loginWithLine() {
-  if (!supabase) return;
-
-  setLoading(true);
-  setNotice("");
-
   try {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "custom:line",
@@ -110,10 +104,11 @@ async function loginWithLine() {
     } else {
       throw new Error("Supabase ไม่ได้ส่ง URL สำหรับเข้าสู่ระบบ LINE กลับมา");
     }
-  } catch (err: any) {
+   } catch (err: any) {
     setNotice(`เข้าสู่ระบบด้วย LINE ไม่สำเร็จ: ${err.message}`);
     setLoading(false);
   }
+}
 
   async function saveCard(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!supabase || !session?.user) return;
