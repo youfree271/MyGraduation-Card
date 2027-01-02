@@ -87,6 +87,19 @@ export default function App() {
     setLoading(false);
   }
 
+  async function loginWithLine() {
+    if (!supabase) return;
+    setLoading(true);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "custom:line",
+      options: { redirectTo: window.location.origin }
+    });
+    if (error) {
+      setNotice(`เข้าสู่ระบบด้วย LINE ไม่สำเร็จ: ${error.message}`);
+      setLoading(false);
+    }
+  }
+
   async function saveCard(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!supabase || !session?.user) return;
     const form = new FormData(e.currentTarget);
@@ -202,6 +215,11 @@ export default function App() {
         <label>รหัสผ่าน<input type="password" name="password" placeholder="อย่างน้อย 6 ตัวอักษร" minLength={6} required/></label>
         <button className="primary" disabled={loading}>{loading ? "กำลังดำเนินการ..." : authMode === "signup" ? "สมัครสมาชิก" : "เข้าสู่ระบบ"} <LogIn size={17}/></button>
       </form>
+      <div className="auth-divider"><span>หรือ</span></div>
+      <button type="button" className="line-login-button" onClick={loginWithLine} disabled={loading}>
+        <span className="line-login-mark">LINE</span>
+        {loading ? "กำลังเชื่อมต่อ..." : "เข้าสู่ระบบด้วย LINE"}
+      </button>
       <button className="text-button" onClick={() => setAuthMode(authMode === "signup" ? "login" : "signup")}>{authMode === "signup" ? "มีบัญชีแล้ว? เข้าสู่ระบบ" : "ยังไม่มีบัญชี? สมัครสมาชิก"}</button>
     </section> : <section className="dashboard">
       <div id="dashboard-list" className="section-heading"><div><div className="section-kicker">YOUR COLLECTION</div><h2>การ์ดของฉัน</h2><p>สร้างการ์ดได้หลายใบ และจัดการแต่ละงานได้ในที่เดียว</p></div>
