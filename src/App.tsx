@@ -255,11 +255,7 @@ function PublicPage({ card, wishes, loading, notice, onWish, busy }: {
   return <main className={`public-page theme-${card.theme}`}>
     <nav className="public-nav"><a className="brand" href="/"><span className="brand-icon"><GraduationCap/></span>MyGraduation <b>Card</b></a><button className="ghost small" onClick={() => navigator.clipboard.writeText(window.location.href)}><Share2 size={16}/> แชร์การ์ด</button></nav>
     <section className="graduation-card">
-      <div className="card-sparkle">✦　✧　✦</div><div className="card-label">CONGRATULATIONS</div><div className="graduate-photo">{card.photo_url ? <img src={card.photo_url} alt={card.graduate_name}/> : <span>🎓</span>}</div>
-      <h1>{card.graduate_name}</h1><div className="gold-line"/>
-      {card.university && <h2>{card.university}</h2>}{card.faculty && <p>{card.faculty}</p>}
-      {card.ceremony_date && <p className="ceremony-date">{formatDate(card.ceremony_date)}</p>}
-      <p className="card-message">{card.message}</p><div className="card-sparkle">✧　✦　✧</div>
+      <div className="graduate-photo">{card.photo_url ? <img src={card.photo_url} alt="ภาพบัณฑิต"/> : <span>🎓</span>}</div>
       {card.qr_url && <div className="qr-panel"><h3><Gift size={17}/> ร่วมมอบของขวัญแสดงความยินดี</h3><img src={card.qr_url} alt="QR Code สำหรับรับเงิน"/><p>สแกน QR Code เพื่อโอนของขวัญ</p><small>กรุณาตรวจสอบชื่อบัญชีก่อนยืนยันการโอน</small></div>}
     </section>
     <section className="guestbook-section">
